@@ -46,6 +46,7 @@ class Solution:
             if self.debug:print('\nPart B:')
             self.part_b_solution=self.part_b()
         if self.debug:print('\033[0m')
+        print('check')
         
     def part_a(self):
         self.index=50

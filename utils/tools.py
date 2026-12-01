@@ -4,7 +4,7 @@ from typing import Any,List,Tuple
 from dataclasses import dataclass
 from numbers import Number
 from math import inf
-
+from collections.abc import Iterable
 """
 import sys
 sys.path.append('../')
@@ -249,7 +249,132 @@ class RangeMap:
         for key in [k for k in self.map.keys() if k>start and k<end]:
             del self.map[key]
     
+class Vector(list):
+    '''All dunder methods are element-wise'''
+    def __init__(self, iterable,*args):
+        if not isinstance(iterable,Iterable):
+            iterable=[iterable]+list(args)
+        if False in map(lambda v:isinstance(v,Number),iterable):
+            raise TypeError("Vectors can only use numbers.")
+        else:
+            super().__init__(iterable)
+            
+    def length_extend(self,length,value=0):
+        return Vector(super().__add__([value]*(length-len(self))))
+    def __repr__(self):
+        return f'Vector({super().__repr__()})'
         
+    def __add__(self, other):
+        if isinstance(other,Number):
+            t=Vector(list(map(lambda v:v+other,self)))
+            return t
+        elif isinstance(other,Vector):
+            target_length=max(len(self),len(other))
+            a=self.length_extend(target_length)
+            b=other.length_extend(target_length)
+            return Vector([x+y for x,y in zip(a,b)])
+        else:
+            raise TypeError("Can only add Vector or number to Vector")
+    def __iadd__(self, other):
+        self=(self+other)
+        return self
+    
+    def __sub__(self, other):
+        if isinstance(other,Number):
+            t=Vector(list(map(lambda v:v-other,self)))
+            return t
+        elif isinstance(other,Vector):
+            target_length=max(len(self),len(other))
+            a=self.length_extend(target_length)
+            b=other.length_extend(target_length)
+            return Vector([x+y for x,y in zip(a,b)])
+        else:
+            raise TypeError("Can only subtract Vector or number from Vector")
+    def __isub__(self, other):
+        self=(self-other)
+        return self
+
+    def __mul__(self, other):
+        if isinstance(other,Number):
+            t=Vector(list(map(lambda v:v*other,self)))
+            return t
+        elif isinstance(other,Vector):
+            target_length=max(len(self),len(other))
+            a=self.length_extend(target_length)
+            b=other.length_extend(target_length)
+            return Vector([x*y for x,y in zip(a,b)])
+        else:
+            raise TypeError("Can only multiply Vector or number by Vector")
+    def __imul__(self,other):
+        self=(self*other)
+        return self
+    
+    def __truediv__(self, other):
+        if isinstance(other,Number):
+            t=Vector(list(map(lambda v:v/other,self)))
+            return t
+        elif isinstance(other,Vector):
+            target_length=max(len(self),len(other))
+            a=self.length_extend(target_length)
+            b=other.length_extend(target_length)
+            return Vector([x/y if y!=0 else 0 for x,y in zip(a,b)])
+        else:
+            raise TypeError("Can only divide Vector or number from Vector")
+    def __itruediv__(self,other):
+        self=(self/other)
+        return self
+    
+    def __mod__(self, other):
+        if isinstance(other,Number):
+            t=Vector(list(map(lambda v:v%other,self)))
+            return t
+        elif isinstance(other,Vector):
+            target_length=max(len(self),len(other))
+            a=self.length_extend(target_length)
+            b=other.length_extend(target_length)
+            return Vector([x%y if y!=0 else 0 for x,y in zip(a,b)])
+        else:
+            raise TypeError("Can only modulo Vector or number from Vector")
+        
+    def __imod__(self,other):
+        self=(self%other)
+        return self
+            
+    def __floordiv__(self, other):
+        if isinstance(other,Number):
+            t=Vector(list(map(lambda v:v//other,self)))
+            return t
+        elif isinstance(other,Vector):
+            target_length=max(len(self),len(other))
+            a=self.length_extend(target_length)
+            b=other.length_extend(target_length)
+            return Vector([x//y if y!=0 else 0 for x,y in zip(a,b)])
+        else:
+            raise TypeError("Can only divide Vector or number from Vector")
+    def __ifloordiv__(self,other):
+        self=(self//other)
+        return self
+
+    def __pow__(self, other):
+        if isinstance(other,Number):
+            t=Vector(list(map(lambda v:v**other,self)))
+            return t
+        elif isinstance(other,Vector):
+            target_length=max(len(self),len(other))
+            a=self.length_extend(target_length)
+            b=other.length_extend(target_length)
+            return Vector([x**y for x,y in zip(a,b)])
+        else:
+            raise TypeError("Can only multiply Vector or number from Vector")
+    def __ipow__(self,other):
+        self=(self**other)
+        return self
+    
+    def vector_length(self):
+        return sum(self**2)**0.5
+    
+    def manhattan_length(self):
+         return sum((self**2)**0.5)
     
 
 directions={0:(-1,0),1:(0,1),2:(1,0),3:(0,-1)}##U,R,D,L
