@@ -19,6 +19,10 @@ class TestData:
 
     
 def process(day,mode='lines',splitval='',ints=False):
+    '''
+    mode: ['lines','split,'linesplit','chars','chunk','array']
+    '''
+    
     with open(str(day)+'.txt') as inputVals:
         if mode=='lines':
             inp=inputVals.read().splitlines()
@@ -36,7 +40,7 @@ def process(day,mode='lines',splitval='',ints=False):
                 inp=list(map(lambda sublist: list(map(int,sublist)),inp))
 
         elif mode=='chars':
-            inp=inputVals.read()
+            inp=inputVals.read().strip()
             return [v for v in inp]
         
         elif mode=='chunk':
@@ -62,6 +66,9 @@ def process(day,mode='lines',splitval='',ints=False):
         
     return inp
 def mimicProcess(data,mode='lines',splitval='',ints=False):
+    '''
+    mode: ['lines','split,'linesplit','chars','chunk','array']
+    '''
     if mode=='lines':
         inp=data.splitlines()
         if ints: inp=list(map(int,inp))
@@ -79,7 +86,7 @@ def mimicProcess(data,mode='lines',splitval='',ints=False):
             
 
     elif mode=='chars':
-        inp=data
+        inp=data.strip()
         return [v for v in inp]
     
     elif mode=='chunk':
